@@ -1,0 +1,22 @@
+{
+  "name": "programa-diario",
+  "version": "1.0.0",
+  "description": "Visualizador del Programa Diario de Generacion de Colbun S.A.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^8.0.7",
+    "vitest": "^4.1.3"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "xlsx": "^0.18.5"
+  }
+}

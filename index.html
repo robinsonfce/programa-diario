@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Programa Diario de Operacion — Colbun</title>
+</head>
+<body>
+  <nav class="nav">
+    <div>
+      <div class="nav-title"><span>Programa Diario</span> de Operacion</div>
+      <div class="nav-meta" id="navMeta">Arrastra archivos PRG / PO (.xlsx) para visualizar</div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn" id="btnReset" style="display:none">Nuevo archivo</button>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <!-- DROP ZONE -->
+    <div class="drop-zone" id="dropZone">
+      <div class="icon">&#128202;</div>
+      <h2>Arrastra tu archivo aqui</h2>
+      <p>
+        Acepta los archivos <strong>PRG*.xlsx</strong> (Programa de Generacion) y <strong>PO*.xlsx</strong> (Politica de Operacion) que envia el Operador CO.<br><br>
+        Tambien puedes arrastrar el <strong>correo .eml/.msg</strong> directamente o hacer clic para seleccionar.
+      </p>
+      <div class="file-chips" id="fileChips"></div>
+      <input type="file" id="fileInput" multiple accept=".xlsx,.xls,.csv,.eml,.msg"/>
+    </div>
+
+    <!-- DASHBOARD (hidden until data loaded) -->
+    <div id="dashboard" class="hidden">
+      <div class="tabs" id="tabBar">
+        <div class="tab active" data-view="generation">Programa de Generacion</div>
+        <div class="tab" data-view="policy">Politica de Operacion</div>
+        <div class="tab compare" data-view="compare">Comparativo</div>
+        <div class="tab" data-view="raw">Datos Brutos</div>
+      </div>
+
+      <!-- GENERATION VIEW -->
+      <div id="viewGeneration">
+        <div class="kpi-row" id="kpis"></div>
+
+        <div class="toggle-bar">
+          <label>Unidad:</label>
+          <div class="toggle-btn" id="toggleUnit">
+            <div class="slider"></div>
+            <span class="lbl-mw">MW</span>
+            <span class="lbl-pu">% PU</span>
+          </div>
+        </div>
+
+        <div id="mwSection">
+          <div class="chart-grid full">
+            <div class="chart-box hero">
+              <h3>Perfil de Generacion 24h por Tipo (MW)</h3>
+              <span class="unit-tag">MW</span>
+              <canvas id="chartStacked"></canvas>
+            </div>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-box secondary">
+              <h3>Hidro Embalse</h3>
+              <span class="unit-tag">MW</span>
+              <canvas id="chartHE"></canvas>
+            </div>
+            <div class="chart-box secondary">
+              <h3>Hidro Pasada</h3>
+              <span class="unit-tag">MW</span>
+              <canvas id="chartHP"></canvas>
+            </div>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-box secondary">
+              <h3>Eolicas</h3>
+              <span class="unit-tag">MW</span>
+              <canvas id="chartWind"></canvas>
+            </div>
+            <div class="chart-box secondary">
+              <h3>Solares</h3>
+              <span class="unit-tag">MW</span>
+              <canvas id="chartSolar"></canvas>
+            </div>
+          </div>
+          <div class="chart-grid full">
+            <div class="chart-box secondary">
+              <h3>Termicas</h3>
+              <span class="unit-tag">MW</span>
+              <canvas id="chartThermal"></canvas>
+            </div>
+          </div>
+          <div class="chart-grid full" id="bessChartWrap" style="display:none;">
+            <div class="chart-box secondary">
+              <h3>BESS — Almacenamiento</h3>
+              <span class="unit-tag">MW</span>
+              <canvas id="chartBESS"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div id="puSection" class="hidden">
+          <div class="chart-box" style="height:800px;">
+            <h3>Factor de Planta por Central — Grilla Horaria (% Pmax)</h3>
+            <span class="unit-tag pu">% PU</span>
+            <canvas id="chartPU"></canvas>
+          </div>
+        </div>
+
+        <div class="section-title">Embalses</div>
+        <div class="reservoir-grid" id="reservoirs"></div>
+
+        <div class="chart-grid">
+          <div class="chart-box secondary">
+            <h3>Generacion Colbun vs Demanda SEN</h3>
+            <span class="unit-tag">MW</span>
+            <canvas id="chartVsSys"></canvas>
+          </div>
+          <div class="chart-box secondary">
+            <h3>Costo Marginal Quillota 220kV (USD/MWh)</h3>
+            <canvas id="chartCMg"></canvas>
+          </div>
+        </div>
+
+        <div class="section-title">Detalle por Central</div>
+        <div class="plant-table-wrap">
+          <table id="plantTable">
+            <thead><tr><th>Central</th><th>Tipo</th><th>Pmax</th><th>Min</th><th>Max</th><th>Prom</th><th>MWh</th><th>FP %</th><th>Perfil 24h</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- POLICY VIEW -->
+      <div id="viewPolicy" class="hidden">
+        <div id="policyContent">
+          <div class="status-msg">No se cargo archivo de Politica de Operacion (PO*.xlsx)</div>
+        </div>
+      </div>
+
+      <!-- COMPARE VIEW -->
+      <div id="viewCompare" class="hidden">
+        <div id="compareContent">
+          <div class="status-msg">Carga dos archivos PRG (de dias distintos) para comparar</div>
+        </div>
+      </div>
+
+      <!-- RAW VIEW -->
+      <div id="viewRaw" class="hidden">
+        <div id="rawContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

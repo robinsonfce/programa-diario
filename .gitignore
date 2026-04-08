@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/test/
+index.original.html
+.claude/
+_bmad/
+_bmad-output/
+design-artifacts/
